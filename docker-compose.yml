@@ -51,7 +51,7 @@ services:
       - "listen_addresses=*"
 
   app:
-    image: ghcr.io/hyewon3938/slack-ai-agents:latest
+    image: ghcr.io/seohhalee/slack-ai-agents:latest
     container_name: slack-ai-agents
     restart: unless-stopped
     # 자기 억제 + OOM 우선순위 (db와 동일 취지 — ADR-0063)
