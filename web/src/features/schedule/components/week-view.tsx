@@ -12,6 +12,8 @@ import { DraggableCard } from './draggable-card';
 import { ActionMenu, type ScheduleActionHandlers } from './action-menu';
 import { SajuPillarLabel } from './saju-pillar-label';
 import { WeekSpanBar } from './week-span-bar';
+import { JeolgiRow } from './jeolgi-label';
+import { getJeolgi } from '@/lib/jeolgi';
 
 interface WeekViewProps {
   currentDate: Date;
@@ -45,8 +47,10 @@ export function WeekView({
 
   // 이벤트는 하루짜리도 날짜 아래 이벤트 줄에 막대로, 할 일은 여러 날만 막대로 둔다
   const isEvent = (s: ScheduleRow) => getScheduleType(s, categories) === 'event';
+  const jeolgiCol = days.findIndex((d) => getJeolgi(format(d, 'yyyy-MM-dd')));
   const evLayout = computeWeekLayout(days, schedules.filter(isEvent), categories, {
     asSpan: () => true,
+    reservedCol: jeolgiCol === -1 ? undefined : jeolgiCol,
   });
   const taskLayout = computeWeekLayout(
     days,
@@ -76,6 +80,7 @@ export function WeekView({
           const singles = taskLayout.singleDay.get(dateStr) ?? [];
           const today = isToday(day);
           const dayOfWeek = day.getDay();
+          const jeolgi = colIndex === jeolgiCol ? getJeolgi(dateStr) : null;
           const lanes = taskLayout.laneCountPerDay[colIndex] ?? 0;
 
           return (
@@ -110,7 +115,9 @@ export function WeekView({
               </div>
 
               {bandH > 0 && (
-                <div className="-mx-2 mb-2 border-b border-border" style={{ height: bandH }} />
+                <div className="-mx-2 mb-2 border-b border-border px-1.5" style={{ height: bandH }}>
+                  {jeolgi && <JeolgiRow jeolgi={jeolgi} size="week" />}
+                </div>
               )}
               {lanes > 0 && (
                 <div
@@ -164,6 +171,7 @@ export function WeekView({
         {days.map((day) => {
           const dateStr = format(day, 'yyyy-MM-dd');
           const daySchedules = getMobileSchedules(day, schedules, categories);
+          const jeolgi = getJeolgi(dateStr);
           const today = isToday(day);
 
           return (
@@ -195,8 +203,9 @@ export function WeekView({
                   )}
                 </div>
 
-                {daySchedules.length > 0 && (
+                {(jeolgi || daySchedules.length > 0) && (
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                    {jeolgi && <JeolgiRow jeolgi={jeolgi} size="list" />}
                     {daySchedules.map((s) => (
                       <DraggableCard
                         key={s.id}

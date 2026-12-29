@@ -4,7 +4,7 @@
 
 > 자동 생성 파일이다. 직접 고치지 말고 `yarn code-map`으로 다시 만든다.
 
-`web/src/` 아래 소스 파일 229개, 26167줄이고 테스트 파일은 68개다. 줄 수는 테스트를 뺀 값이다.
+`web/src/` 아래 소스 파일 231개, 26450줄이고 테스트 파일은 69개다. 줄 수는 테스트를 뺀 값이다.
 역할 칸에는 파일 맨 위 주석의 첫 문장을 옮겼고, 주석이 없는 파일은 비워 뒀다. export 칸의 function에는 화살표 함수로 선언한 const도 들어간다.
 API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 
@@ -458,7 +458,7 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 
 | 파일 | 줄 수 | 역할 | export |
 | --- | ---: | --- | --- |
-| `page.tsx` | 347 |  | function: `default CalendarPage` |
+| `page.tsx` | 348 |  | function: `default CalendarPage` |
 
 ## `web/src/app/schedules/categories`
 
@@ -630,20 +630,21 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 | --- | ---: | --- | --- |
 | `action-menu.tsx` | 133 |  | function: `ActionMenu`<br>type: `ScheduleActionHandlers` |
 | `backlog-panel.tsx` | 184 |  | function: `BacklogPanel` |
-| `calendar-header-title.tsx` | 62 |  | function: `getHeaderTitle`, `countInView`<br>type: `HeaderTitle` |
-| `calendar-header.tsx` | 241 |  | function: `CalendarHeader`<br>type: `CalendarView` |
+| `calendar-header-title.tsx` | 79 |  | function: `getHeaderTitle`, `countInView`<br>type: `HeaderTitle` |
+| `calendar-header.tsx` | 251 |  | function: `CalendarHeader`<br>type: `CalendarView` |
 | `calendar-side-panels.tsx` | 97 |  | function: `CalendarSidePanel`, `CalendarSideSheets` |
 | `categories-panel.tsx` | 489 |  | function: `CategoriesPanel` |
 | `category-badge.tsx` | 14 |  | function: `CategoryBadge` |
 | `category-panel-parts.tsx` | 58 |  | function: `CategoryBadge`, `TypeBadge`, `TypeSelector` |
-| `day-detail-panel.tsx` | 86 |  | function: `DayDetailPanel` |
-| `day-view.tsx` | 401 |  | function: `coversDate`, `countDayTasks`, `PillarBox`, `DayView` |
+| `day-detail-panel.tsx` | 90 |  | function: `DayDetailPanel` |
+| `day-view.tsx` | 405 |  | function: `coversDate`, `countDayTasks`, `PillarBox`, `DayView` |
 | `delete-reason-modal.tsx` | 115 |  | function: `DeleteReasonModal` |
 | `dnd-calendar.tsx` | 139 |  | function: `DndCalendar` |
 | `draggable-card.tsx` | 81 |  | function: `useIsDraggingSchedule`, `ResizeHandle`, `DraggableCard` |
 | `droppable-day.tsx` | 24 |  | function: `DroppableDay` |
 | `filter-popover.tsx` | 215 |  | function: `FilterPopover`<br>type: `FilterPopoverProps` |
-| `month-view.tsx` | 254 |  | function: `MonthView` |
+| `jeolgi-label.tsx` | 56 |  | function: `JeolgiRow`, `JeolgiBox` |
+| `month-view.tsx` | 272 |  | function: `MonthView` |
 | `move-toast.tsx` | 63 |  | function: `MoveToast` |
 | `overdue-action-bar.tsx` | 106 |  | function: `OverdueActionBar` |
 | `overdue-date-picker.tsx` | 149 |  | function: `OverdueDatePicker` |
@@ -660,7 +661,7 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 | `status-bg.ts` | 7 |  | const: `STATUS_BG` |
 | `subcategory-panel.tsx` | 145 |  | function: `SubcategoryPanel` |
 | `week-span-bar.tsx` | 56 |  | function: `WeekSpanBar` |
-| `week-view.tsx` | 235 |  | function: `WeekView` |
+| `week-view.tsx` | 244 |  | function: `WeekView` |
 
 ## `web/src/features/schedule/hooks`
 
@@ -682,7 +683,7 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 
 | 파일 | 줄 수 | 역할 | export |
 | --- | ---: | --- | --- |
-| `calendar-utils.ts` | 121 |  | function: `computeWeekLayout`<br>const: `WEEK_START`<br>type: `WeekSpan`, `WeekLayout`, `WeekLayoutOptions` |
+| `calendar-utils.ts` | 126 |  | function: `computeWeekLayout`<br>const: `WEEK_START`<br>type: `WeekSpan`, `WeekLayout`, `WeekLayoutOptions` |
 | `date-move.ts` | 75 |  | function: `isSameRange`, `computeDragResult`, `formatRangeLabel`<br>const: `UNDO_LIMIT`<br>type: `DragType`, `DateRange`, `MoveEntry` |
 | `delete-reasons.ts` | 21 |  | function: `isDeleteReasonCategory`<br>const: `DELETE_REASONS`<br>type: `DeleteReasonCategory`, `DeleteReason` |
 | `overdue.ts` | 178 |  | function: `resolveCategoryType`, `isOverdueSchedule`, `groupOverdue`, `daysOverdue`, `buildOverdueUpdates`, `countOlderOccurrences`, `parseBulkUpdates`<br>const: `POSTPONE_MARK_THRESHOLD`, `BULK_UPDATE_LIMIT`<br>type: `OverdueRow`, `OverdueItem`, `OverdueAction`, `BulkScheduleUpdate` |
@@ -731,10 +732,11 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 | --- | ---: | --- | --- |
 | `auth.ts` | 40 |  | function: `getSession`, `requireAuth`<br>type: `SessionData` |
 | `db.ts` | 48 |  | function: `query`, `queryOne`<br>type: `QueryResult` |
+| `jeolgi.ts` | 158 | 월 전환 절기 시각표와 조회. | function: `getMonthJeolgi`, `getJeolgi`<br>const: `JEOLGI_TRANSITIONS`<br>type: `JeolgiTransition` |
 | `kakao.ts` | 98 | 카카오 OAuth 설정 + 유틸리티 | function: `getKakaoAuthUrl`, `exchangeCodeForToken`, `fetchKakaoUserInfo`<br>const: `MAX_USERS`<br>type: `KakaoUserInfo` |
 | `kst.ts` | 49 | KST (UTC+9) 날짜 유틸리티. | function: `getTodayISO`, `formatDateShort`, `getDayName`, `addDays`<br>const: `DAY_NAMES` |
 | `parse-error.ts` | 9 |  | function: `parseError` |
-| `saju.ts` | 110 | 사주 일주 계산 (web용 복제본). | function: `getDayPillar`<br>type: `Cheongan`, `Jiji`, `Pillar` |
+| `saju.ts` | 111 | 사주 일주 계산 (web용 복제본). | function: `indexToPillar`, `getDayPillar`<br>type: `Cheongan`, `Jiji`, `Pillar` |
 | `sections.ts` | 92 | 대시보드 섹션 설정. | function: `isUnderPath`, `getEnabledSections`, `findSection`, `followsSystemTheme`<br>const: `SECTIONS`<br>type: `SectionId`, `NavIconName`, `SectionPage`, `Section` |
 | `send-json.ts` | 12 |  | function: `sendJson` |
 | `slack.ts` | 83 | Slack Web API 클라이언트 — 웹에서 알림용 메시지 전송 | function: `postSlackMessage`, `notifyNewSignup` |
@@ -744,4 +746,4 @@ API 라우트의 URL과 인증은 `web-api.md`에 따로 정리했다.
 | `users.ts` | 84 |  | function: `findUserByKakaoId`, `listAllUserIds`, `getUserCount`, `findOrCreateUser`<br>type: `UserRow` |
 | `validation.ts` | 58 |  | function: `validateStringLength`, `parseRouteId`, `isPositiveId`, `isISODate`, `validateFields`<br>const: `MAX_LENGTHS` |
 
-테스트 파일 7개
+테스트 파일 8개

@@ -240,4 +240,23 @@ describe('computeWeekLayout', () => {
     expect(result.singleDay.get('2026-03-10')?.map((s) => s.id)).toEqual([3]);
     expect(result.laneCountPerDay).toEqual([0, 2, 1, 1, 0, 0, 0]);
   });
+
+  it('reservedCol을 주면 그 날에 걸친 막대만 한 레인 내려간다', () => {
+    const schedules = [
+      makeSchedule({ id: 1, date: '2026-03-09', end_date: '2026-03-10' }),
+      makeSchedule({ id: 2, date: '2026-03-12', end_date: '2026-03-13' }),
+    ];
+    const result = computeWeekLayout(weekDays, schedules, [], { reservedCol: 1 });
+
+    expect(result.spans.map((sp) => [sp.schedule.id, sp.lane])).toEqual([
+      [1, 1],
+      [2, 0],
+    ]);
+    expect(result.laneCount).toBe(2);
+  });
+
+  it('막대가 없어도 reservedCol이 있으면 레인 하나를 센다', () => {
+    expect(computeWeekLayout(weekDays, [], [], { reservedCol: 0 }).laneCount).toBe(1);
+    expect(computeWeekLayout(weekDays, []).laneCount).toBe(0);
+  });
 });

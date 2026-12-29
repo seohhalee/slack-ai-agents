@@ -23,6 +23,8 @@ import { DroppableDay } from './droppable-day';
 import { DraggableCard, ResizeHandle, useIsDraggingSchedule } from './draggable-card';
 import { ScheduleCard } from './schedule-card';
 import { SajuPillarLabel } from './saju-pillar-label';
+import { JeolgiRow } from './jeolgi-label';
+import { getJeolgi } from '@/lib/jeolgi';
 
 interface MonthViewProps {
   currentDate: Date;
@@ -87,20 +89,27 @@ export function MonthView({
       </div>
 
       {weeks.map((weekDays, weekIdx) => {
-        const layout = computeWeekLayout(weekDays, schedules, categories, { asSpan: isEvent });
-        const bandH = layout.laneCount * (CHIP_H + CHIP_GAP);
+        const jeolgiCol = weekDays.findIndex((d) => getJeolgi(format(d, 'yyyy-MM-dd')));
+        const layout = computeWeekLayout(weekDays, schedules, categories, {
+          asSpan: isEvent,
+          reservedCol: jeolgiCol === -1 ? undefined : jeolgiCol,
+        });
+        const weekBandH = layout.laneCount * (CHIP_H + CHIP_GAP);
 
         return (
           <div
             key={weekIdx}
             className="relative grid grid-cols-7 border-b border-border last:border-b-0 md:flex-1"
           >
-            {weekDays.map((day) => {
+            {weekDays.map((day, col) => {
               const dateStr = format(day, 'yyyy-MM-dd');
               const singles = layout.singleDay.get(dateStr) ?? [];
               const isCurrentMonth = isSameMonth(day, currentDate);
               const today = isToday(day);
               const dayOfWeek = day.getDay();
+              const jeolgi = col === jeolgiCol ? getJeolgi(dateStr) : null;
+              // 막대가 없는 주는 월이 바뀌는 날만 한 줄 내린다
+              const bandH = layout.spans.length > 0 || jeolgi ? weekBandH : 0;
               const mobileList = getDaySchedules(dateStr, schedules, categories);
 
               return (
@@ -122,6 +131,9 @@ export function MonthView({
                       {format(day, 'd')}
                     </div>
                     <div className="flex flex-col gap-0.5">
+                      {jeolgi && (
+                        <JeolgiRow jeolgi={jeolgi} size="month" dimmed={!isCurrentMonth} />
+                      )}
                       {mobileList.slice(0, MAX_VISIBLE).map((s) => (
                         <ScheduleCard key={s.id} schedule={s} categories={categories} compact />
                       ))}
@@ -152,7 +164,13 @@ export function MonthView({
                         className="min-w-0"
                       />
                     </div>
-                    {bandH > 0 && <div style={{ height: bandH }} />}
+                    {bandH > 0 && (
+                      <div className="-mx-0.5" style={{ height: bandH }}>
+                        {jeolgi && (
+                          <JeolgiRow jeolgi={jeolgi} size="month" dimmed={!isCurrentMonth} />
+                        )}
+                      </div>
+                    )}
                     <div className="flex flex-col gap-[3px]">
                       {singles.slice(0, MAX_VISIBLE).map((s) => (
                         <DraggableCard

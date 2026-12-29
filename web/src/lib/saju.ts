@@ -88,7 +88,8 @@ const daysDiff = (a: string, b: string): number => {
   return Math.round((parseDate(a).getTime() - parseDate(b).getTime()) / msPerDay);
 };
 
-const indexToPillar = (idx: number): Pillar => {
+/** 60갑자 순번 → 간지. 범위를 벗어난 순번은 60으로 나눈 나머지를 쓴다 */
+export const indexToPillar = (idx: number): Pillar => {
   const i = ((idx % 60) + 60) % 60;
   const cIdx = i % 10;
   const jIdx = i % 12;

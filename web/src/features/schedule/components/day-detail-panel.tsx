@@ -7,6 +7,8 @@ import { compareSchedulePriority } from '@/features/schedule/lib/types';
 import type { CategoryRow } from '@/lib/types';
 import { ScheduleCard } from './schedule-card';
 import { PillarBox, coversDate } from './day-view';
+import { JeolgiBox } from './jeolgi-label';
+import { getJeolgi } from '@/lib/jeolgi';
 
 interface DayDetailPanelProps {
   dateStr: string;
@@ -33,6 +35,7 @@ export function DayDetailPanel({
   const daySchedules = schedules
     .filter((s) => coversDate(s, dateStr))
     .sort((a, b) => compareSchedulePriority(a, b, categories));
+  const jeolgi = getJeolgi(dateStr);
   const isSheet = variant === 'sheet';
 
   return (
@@ -67,6 +70,7 @@ export function DayDetailPanel({
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-4 py-3">
+        {jeolgi && <JeolgiBox jeolgi={jeolgi} />}
         {daySchedules.length === 0 ? (
           <p className="py-6 text-center text-[13px] text-text-subtle">일정 없음</p>
         ) : (
