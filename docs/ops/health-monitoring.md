@@ -223,7 +223,7 @@ gh workflow run uptime-check.yml
    ```bash
    docker login ghcr.io -u <GitHub 사용자명>   # 비밀번호 자리에 토큰 입력
    ```
-   확인: `cd ~/slack-ai-agents && docker compose pull app`이 성공하고, `docker image inspect --format '{{.Architecture}}' ghcr.io/hyewon3938/slack-ai-agents:latest`가 VM 아키텍처와 같은 값(`x86_64`면 `amd64`, `aarch64`면 `arm64`)을 보여 준다
+   확인: `cd ~/slack-ai-agents && docker compose pull app`이 성공하고, `docker image inspect --format '{{.Architecture}}' ghcr.io/seohhalee/slack-ai-agents:latest`가 VM 아키텍처와 같은 값(`x86_64`면 `amd64`, `aarch64`면 `arm64`)을 보여 준다
 8. **80/443 포트 개방** — 클라우드 콘솔의 보안 목록과 호스트 iptables 두 곳을 모두 열어야 한다. 이 VM의 기본 이미지는 iptables INPUT 끝에 REJECT 규칙이 있어서 콘솔만 열면 연결이 막힌다. REJECT 규칙의 번호는 이미지마다 달라서, 먼저 번호를 확인하고 허용 규칙을 그 번호에 넣어 REJECT 앞에 오게 한다
    ```bash
    sudo iptables -L INPUT -n --line-numbers   # REJECT 줄의 번호를 N으로 쓴다

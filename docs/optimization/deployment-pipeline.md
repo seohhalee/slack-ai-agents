@@ -49,7 +49,7 @@ GitHub Actions (ubuntu-latest)
 │    └── docker/build-push-action@v6
 │         ├── BuildKit cache mount (yarn)
 │         ├── cache-from/to: type=gha
-│         └── push: ghcr.io/hyewon3938/slack-ai-agents:{latest,sha-<short>}
+│         └── push: ghcr.io/seohhalee/slack-ai-agents:{latest,sha-<short>}
 └── Deploy via SSH
      └── VM: git pull → docker compose pull app → docker compose up -d app
 ```
@@ -250,7 +250,7 @@ build-image:
 
 ```yaml
 app:
-  image: ghcr.io/hyewon3938/slack-ai-agents:latest
+  image: ghcr.io/seohhalee/slack-ai-agents:latest
   # build: .  ← 제거
   ...
 ```
