@@ -119,6 +119,7 @@ features/schedule/
 │   ├── move-toast.tsx          # 일정 이동·되돌리기 결과 토스트 (되돌리기 버튼 포함)
 │   ├── status-badge.tsx        # 상태 뱃지 컴포넌트
 │   ├── saju-pillar-label.tsx   # 사주 일주 라벨 (월/주 뷰 공용)
+│   ├── jeolgi-label.tsx        # 월주가 바뀌는 날의 한 줄 표시와 안내 상자
 │   └── action-menu.tsx         # 일정 컨텍스트 메뉴 (수정/중요/미루기/백로그/취소/삭제)
 ├── hooks/
 │   ├── use-schedules.ts        # 일정 조회·폴링 + CRUD, 아래 훅 3개를 묶어 반환
@@ -189,6 +190,11 @@ features/schedule/
   - 색상: 오늘은 `text-text`에 굵은 한자, 그 외는 `text-text-muted`, 이번 달이 아닌 날(월간 뷰)은 불투명도 40%
   - 컴포넌트: `SajuPillarLabel` (`saju-pillar-label.tsx`) — 월·주 뷰 공용. `today`/`dimmed`/`compact`/`align` prop으로 뷰별 변형. day-view는 헤더용 `PillarBox` 사용
   - 월간 뷰는 날짜 숫자와 일주 라벨을 한 줄에 두고, 여러 날 일정 막대를 그 아래 `BAR_TOP`(36px)부터 놓는다
+- 절기와 월주 표시: 월주가 바뀌는 날에 새 월주와 시작 시각을 월·주·일 뷰, 날짜 상세 패널, 월간·주간 헤더에 보여 준다. 화면별 모양은 [디자인 시스템](../design-system.md)의 절기와 월주 절에 있다
+  - 데이터: `web/src/lib/jeolgi.ts`의 시각표를 쓰고 일정 DB에는 등록하지 않는다. 카테고리 필터와 일정 개수에도 영향을 주지 않는다
+  - 범위: 2026-12\~2033-12. 표에 없는 달은 표시하지 않는다. 늘릴 때는 봇의 `src/shared/saju/jeolgi-table.ts`와 `JEOLGI_TIMES`에 같은 달을 함께 추가한다. 두 표의 날짜와 월주가 같은지는 `web/src/lib/__tests__/jeolgi.test.ts`가 확인한다
+  - 시각 출처: NASA JPL Horizons의 태양 황경으로 계산한 한국 시각이다. 2027년은 한국천문연구원 발표 시각과 맞췄고, 2028년 이후는 발표 시각과 1분 정도 다를 수 있다
+  - 배치: 월간 뷰와 주간 뷰는 절기 날의 첫 줄을 비워 두고 막대를 그 아래에 놓는다. 주간 뷰는 `computeWeekLayout`의 `reservedCol`로 비운다
 
 ### 필터링
 - 캘린더 헤더의 필터 버튼이 `filter-popover.tsx` 팝오버를 연다. 폰에서는 버튼이 아이콘만 남고, 고른 조건 수를 배지로 보여 준다

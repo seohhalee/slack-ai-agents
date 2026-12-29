@@ -13,6 +13,8 @@ interface CalendarHeaderProps {
   mobileTitle: string;
   /** 제목 옆 보조 문구 — 주 보기의 날짜 범위, 일 보기의 완료 수 */
   range?: ReactNode;
+  /** 보는 기간에 월주가 바뀌면 보여 주는 문구 (데스크톱) */
+  jeolgiNote?: string;
   onPrev: () => void;
   onNext: () => void;
   onToday: () => void;
@@ -137,6 +139,7 @@ export function CalendarHeader({
   title,
   mobileTitle,
   range,
+  jeolgiNote,
   onPrev,
   onNext,
   onToday,
@@ -161,10 +164,17 @@ export function CalendarHeader({
       {/* 데스크톱 */}
       <div className="hidden h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-surface px-5 md:flex">
         <div className="flex min-w-0 items-center gap-2.5 overflow-hidden">
-          <h3 className="flex items-center gap-2 text-[17px] font-bold tracking-[-0.01em] whitespace-nowrap text-text">
+          <h3 className="flex shrink-0 items-center gap-2 text-[17px] font-bold tracking-[-0.01em] whitespace-nowrap text-text">
             {title}
           </h3>
-          {range && <span className="text-[13px] whitespace-nowrap text-text-subtle">{range}</span>}
+          {range && (
+            <span className="shrink-0 text-[13px] whitespace-nowrap text-text-subtle">{range}</span>
+          )}
+          {jeolgiNote && (
+            <span className="hidden min-w-0 truncate text-[13px] text-text-muted lg:inline">
+              {jeolgiNote}
+            </span>
+          )}
           <div className="ml-1 flex shrink-0 items-center gap-0.5">
             <button type="button" onClick={onPrev} className={ICON_BTN} aria-label="이전">
               <Icon d={PREV} />

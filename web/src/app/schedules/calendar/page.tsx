@@ -207,6 +207,7 @@ function CalendarContent() {
         title={header.title}
         mobileTitle={header.mobileTitle}
         range={header.range}
+        jeolgiNote={header.jeolgiNote}
         onPrev={handlePrev}
         onNext={handleNext}
         onToday={handleToday}

@@ -26,10 +26,12 @@ import {
 import { WEEK_START } from '@/features/schedule/lib/calendar-utils';
 import type { CategoryRow } from '@/lib/types';
 import { getDayPillar } from '@/lib/saju';
+import { getJeolgi } from '@/lib/jeolgi';
 import { ScheduleCard } from './schedule-card';
 import { ActionMenu } from './action-menu';
 import type { ScheduleActionHandlers } from './action-menu';
 import { CategoryBadge } from './category-badge';
+import { JeolgiBox } from './jeolgi-label';
 
 interface DayViewProps {
   currentDate: Date;
@@ -95,6 +97,7 @@ export function DayView({
   const daySchedules = schedules.filter((s) => coversDate(s, dateStr));
   const sections = buildDaySections(daySchedules, categories);
   const { done, total } = countDayTasks(schedules, categories, dateStr);
+  const jeolgi = getJeolgi(dateStr);
 
   const body =
     sections.length === 0 ? (
@@ -138,6 +141,7 @@ export function DayView({
               </small>
             )}
           </div>
+          {jeolgi && <JeolgiBox jeolgi={jeolgi} className="mb-[18px]" />}
           {body}
         </div>
         <DaySide

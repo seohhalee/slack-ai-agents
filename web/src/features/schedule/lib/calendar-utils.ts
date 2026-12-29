@@ -26,6 +26,8 @@ export interface WeekLayout {
 export interface WeekLayoutOptions {
   /** 하루짜리라도 막대로 그릴 일정. 주간 이벤트 줄과 월간 이벤트 막대가 쓴다 */
   asSpan?: (s: ScheduleRow) => boolean;
+  /** 첫 레인을 비워 둘 열(0~6). 월 전환 표시가 그 자리에 들어간다 */
+  reservedCol?: number;
 }
 
 /**
@@ -47,6 +49,9 @@ export function computeWeekLayout(
   const spans: WeekSpan[] = [];
   const singleDay = new Map<string, ScheduleRow[]>();
   const lanes: boolean[][] = [];
+  if (options.reservedCol !== undefined) {
+    lanes.push(Array.from({ length: 7 }, (_, col) => col === options.reservedCol));
+  }
 
   const relevant = schedules.filter((s) => {
     if (!s.date) return false;

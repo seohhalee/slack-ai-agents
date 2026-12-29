@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { format, startOfWeek, endOfWeek, isSameYear } from 'date-fns';
+import { addDays, format, startOfWeek, endOfWeek, isSameYear } from 'date-fns';
 import { ko } from 'date-fns/locale';
 import { WEEK_START } from '@/features/schedule/lib/calendar-utils';
 import { getCalendarRange } from '@/features/schedule/hooks/use-calendar-navigation';
 import type { ScheduleRow } from '@/features/schedule/lib/types';
 import type { CategoryRow } from '@/lib/types';
+import { getJeolgi, getMonthJeolgi, type JeolgiTransition } from '@/lib/jeolgi';
 import type { CalendarView } from './calendar-header';
 import { PillarBox, countDayTasks } from './day-view';
 
@@ -12,9 +13,17 @@ export interface HeaderTitle {
   title: ReactNode;
   mobileTitle: string;
   range?: ReactNode;
+  jeolgiNote?: string;
 }
 
-/** 헤더 제목 — 월·주는 연월, 주는 날짜 범위를 덧붙이고, 일은 날짜와 일진, 완료 수 */
+/** 월주 전환 문구 — 예: 경자월, 1/5 23:10부터 신축월 */
+function formatJeolgiNote(t: JeolgiTransition | null | undefined): string | undefined {
+  if (!t) return undefined;
+  const [, month, day] = t.date.split('-').map(Number);
+  return `${t.from.hangul}월, ${month}/${day} ${t.time}부터 ${t.to.hangul}월`;
+}
+
+/** 헤더 제목 — 월·주는 연월과 월주 전환 문구, 주는 날짜 범위를 덧붙이고, 일은 날짜와 일진, 완료 수 */
 export function getHeaderTitle(
   view: CalendarView,
   currentDate: Date,
@@ -29,10 +38,14 @@ export function getHeaderTitle(
   if (view === 'week') {
     const ws = startOfWeek(currentDate, { weekStartsOn: WEEK_START });
     const we = endOfWeek(currentDate, { weekStartsOn: WEEK_START });
+    const jeolgi = Array.from({ length: 7 }, (_, i) =>
+      getJeolgi(format(addDays(ws, i), 'yyyy-MM-dd')),
+    ).find((t) => t !== null);
     return {
       title: monthTitle,
       mobileTitle: mobileMonthTitle,
       range: `${format(ws, 'M/d')} – ${format(we, 'M/d')}`,
+      jeolgiNote: formatJeolgiNote(jeolgi),
     };
   }
   if (view === 'day') {
@@ -49,7 +62,11 @@ export function getHeaderTitle(
       range: total > 0 ? `${done}/${total} 완료` : undefined,
     };
   }
-  return { title: monthTitle, mobileTitle: mobileMonthTitle };
+  return {
+    title: monthTitle,
+    mobileTitle: mobileMonthTitle,
+    jeolgiNote: formatJeolgiNote(getMonthJeolgi(format(currentDate, 'yyyy-MM-dd'))),
+  };
 }
 
 /** 지금 보는 기간에 걸친 일정 수 — 필터 팝오버의 "N개 중 M개 표시"에 쓴다 */
